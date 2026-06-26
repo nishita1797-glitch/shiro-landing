@@ -1,26 +1,75 @@
-@import "tailwindcss";
+/* globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+@source "../components/**/*.{js,ts,jsx,tsx}";
+@source "../app/**/*.{js,ts,jsx,tsx}";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Color Palette */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-arctic-powder: #F1F6F4;
+  --color-mystic-mint: #D9E8E2;
+  --color-forsythia: #FFC801;
+  --color-deep-saffron: #FF9932;
+  --color-nocturnal-expedition: #114C5A;
+  --color-oceanic-noir: #172B36;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Font families */
+@layer base {
+  body {
+    @apply font-sans bg-[#172B36] text-[#F1F6F4] antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Utility classes for gradient backgrounds */
+.bg-gradient-hero {
+  background: linear-gradient(180deg, var(--color-nocturnal-expedition), var(--color-oceanic-noir));
 }
+
+/* Card styles */
+.card {
+  background-color: var(--color-oceanic-noir);
+  color: #D9E8E2;
+  border-radius: 0.75rem;
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Accordion transition */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms ease-in-out;
+}
+.accordion-content.open {
+  max-height: 500px; /* enough for content */
+}
+
+/* Icon color filter to match #FFC801 */
+.icon-yellow {
+  filter: invert(82%) sepia(74%) saturate(1806%) hue-rotate(356deg) brightness(102%) contrast(101%);
+}
+
+/* Fallback Grid Layouts */
+.pricing-grid, .testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .pricing-grid, .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
